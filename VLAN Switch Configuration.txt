@@ -1,0 +1,51 @@
+
+!Switch Configuration
+
+Switch> enable
+Switch# configure terminal
+
+!Create VLANs
+
+Switch(config)# vlan 30
+Switch(config-vlan)# name FINANCE
+Switch(config-vlan)# exit
+
+Switch(config)# vlan 20
+Switch(config-vlan)# name IT
+Switch(config-vlan)# exit
+
+Switch(config)# vlan 10
+Switch(config-vlan)# name HR
+Switch(config-vlan)# exit
+
+
+Switch(config)# interface range fa0/1 - 2
+Switch(config-if-range)# switchport mode access
+Switch(config-if-range)# switchport access vlan 30
+Switch(config-if-range)# exit
+
+
+Switch(config)# interface range fa0/3 - 4
+Switch(config-if-range)# switchport mode access
+Switch(config-if-range)# switchport access vlan 20
+Switch(config-if-range)# exit
+
+Switch(config)# interface range fa0/5 - 6
+Switch(config-if-range)# switchport mode access
+Switch(config-if-range)# switchport access vlan 10
+Switch(config-if-range)# exit
+
+!Sutdown Unused Ports
+
+SW1(config)# interface range fa0/7 - 24
+SW1(config-if-range)# shutdown
+SW1(config-if-range)# exit
+
+
+Switch# show vlan brief
+
+!Set Hostname
+
+Switch(config)# hostname SW1
+
+SW1# write memory
